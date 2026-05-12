@@ -1,0 +1,9 @@
+# VSCode Files
+.vscode*
+
+# JetBrains Rider
+.idea/
+
+.data/
+
+tempo-data/
