@@ -49,21 +49,18 @@ GF_SECURITY_ADMIN_PASSWORD=strong_password
 Start stack:
 
 ```bash
-cd ~/prom_loki
 docker compose -f docker-compose.yaml up -d
 ```
 
 Stop stack:
 
 ```bash
-cd ~/prom_loki
 docker compose -f docker-compose.yaml down
 ```
 
 Recreate one service:
 
 ```bash
-cd ~/prom_loki
 docker compose -f docker-compose.yaml up -d --force-recreate cadvisor
 ```
 
@@ -75,7 +72,6 @@ docker compose -f docker-compose.yaml up -d --force-recreate cadvisor
 ## Quick health checks
 
 ```bash
-cd ~/prom_loki
 docker compose -f docker-compose.yaml ps
 ```
 
@@ -152,7 +148,6 @@ Use Basic Auth + TLS on this proxy.
 ### 1) Create auth file
 
 ```bash
-cd ~/prom_loki
 mkdir -p nginx/auth nginx/certs
 docker run --rm --entrypoint htpasswd httpd:2 -Bbn admin 'change_me_strong' > nginx/auth/.htpasswd
 ```
@@ -166,7 +161,6 @@ Use either:
 Self-signed example:
 
 ```bash
-cd ~/prom_loki
 openssl req -x509 -nodes -newkey rsa:2048 -days 365 \
   -keyout nginx/certs/privkey.pem \
   -out nginx/certs/fullchain.pem \
@@ -234,7 +228,6 @@ And expose HTTPS port:
 ### 5) Reload stack
 
 ```bash
-cd ~/prom_loki
 docker compose -f docker-compose.yaml up -d --force-recreate nginx
 ```
 
@@ -243,7 +236,6 @@ docker compose -f docker-compose.yaml up -d --force-recreate nginx
 Rendered config validation:
 
 ```bash
-cd ~/prom_loki
 docker compose -f docker-compose.yaml config
 ```
 
